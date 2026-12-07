@@ -74,17 +74,20 @@ export class OrderController {
 		//! Get the current user
 		const userBusinessId = req.user.businessId;
 
+		// console.log(userBusinessId);
+
 		// Get the page and perPage query parameters (default values if not provided)
 		const page = parseInt(req.query.page as string) || 1;
 		const perPage = parseInt(req.query.perPage as string) || 10;
 
-		const { status, businessId, country, orderId } = req.query;
+		const { status, country, orderId } = req.query;
 
+		//! defined in OrderService.ts
 		const { orders, totalOrders, totalPages } = await findOrders({
 			page,
 			perPage,
 			status: status as string,
-			businessId: businessId as string,
+			businessId: userBusinessId,
 			country: country as string,
 			orderId: orderId as string,
 			permission: "client",

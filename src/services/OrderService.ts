@@ -114,6 +114,8 @@ export async function findOrders({
 		filters._id = orderId;
 	}
 
+	// console.log(filters);
+
 	// Calculate skip and limit for pagination
 	const skip = (page - 1) * perPage;
 	const limit = perPage;
